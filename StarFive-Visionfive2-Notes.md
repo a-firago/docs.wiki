@@ -34,7 +34,7 @@ make starfive_visionfive2_defconfig
 make -j$(nproc)
 ```
 
-# OpenSBI
+# Build OpenSBI
 
 ```
 export CROSS_COMPILE=riscv64-linux-gnu-
