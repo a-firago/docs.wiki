@@ -20,3 +20,28 @@ UART settings - 115200 8n1
 * [Quick Start Guide](https://doc-en.rvspace.org/VisionFive2/PDF/VisionFive2_QSG.pdf)
 * [JH7110 Boot User Guide](https://doc-en.rvspace.org/VisionFive2/Developer_Guide/JH7110_Boot_UG.pdf)
 
+# Build U-Boot
+
+```
+sudo apt install gcc-riscv64-linux-gnu
+export CROSS_COMPILE=riscv64-linux-gnu-
+
+# Replace "VF2_v2.10.4" with the required tag or branch
+git clone git@github.com:starfive-tech/u-boot.git -b VF2_v2.10.4
+
+cd u-boot
+make starfive_visionfive2_defconfig
+make -j$(nproc)
+```
+
+# OpenSBI
+
+```
+export CROSS_COMPILE=riscv64-linux-gnu-
+
+# Replace "VF2_v2.10.4" with the required tag or branch
+git clone git@github.com:starfive-tech/opensbi.git -b VF2_v2.10.4
+
+cd opensbi
+CFLAGS="-mabi=lp64d -march=rv64imafdc" make PLATFORM=generic FW_PAYLOAD_PATH=../u-boot/u-boot.bin FW_FDT_PATH=../u-boot/arch/riscv/dts/starfive_visionfive2.dtb  FW_TEXT_START=0x40000000
+```
